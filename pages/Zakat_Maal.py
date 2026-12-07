@@ -2,9 +2,6 @@ import streamlit as st
 
 st.title("💰 Zakat Maal (Harta)")
 
-if "riwayat" not in st.session_state:
-    st.session_state["riwayat"] = []
-
 # Input harga emas
 harga_emas = st.number_input("Harga emas per gram hari ini (Rp)", value=1500000, step=10000)
 
@@ -13,6 +10,9 @@ tabungan = st.number_input("Tabungan / deposito (Rp)", value=0, step=100000)
 emas_gram = st.number_input("Emas yang dimiliki (gram)", value=0.0, step=0.1)
 aset_lain = st.number_input("Aset lain (investasi, piutang, dll) (Rp)", value=0, step=100000)
 utang = st.number_input("Utang jatuh tempo (Rp)", value=0, step=100000)
+
+if "riwayat" not in st.session_state:
+    st.session_state["riwayat"] = []
 
 # Tambahan pilihan Haul biar makin lengkap dan mantap
 sudah_haul = st.checkbox("Apakah harta di atas sudah tersimpan selama minimal 1 tahun (haul)?")
