@@ -2,6 +2,9 @@ import streamlit as st
 
 st.title("💰 Zakat Maal (Harta)")
 
+if "riwayat" not in st.session_state:
+    st.session_state["riwayat"] = []
+
 # Input harga emas
 harga_emas = st.number_input("Harga emas per gram hari ini (Rp)", value=1500000, step=10000)
 
