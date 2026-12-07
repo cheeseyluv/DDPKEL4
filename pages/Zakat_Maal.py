@@ -32,6 +32,12 @@ if st.button("Cek Nisab & Hitung"):
         if sudah_haul:
             zakat = total_harta * 0.025
             st.success(f"Alhamdulillah, harta sudah mencapai nisab dan haul. Zakat yang harus dikeluarkan: **Rp {zakat:,.0f}**")
+            st.session_state["riwayat"].append({
+                "Waktu": datetime.now().strftime("%d-%m-%Y %H:%M"),
+                "Jenis": "Zakat Maal",
+                "Keterangan": f"Harta bersih Rp {total_harta:,.0f}",
+                "Nominal (Rp)": float(zakat),
+            })   
         else:
             st.info("Harta sudah mencapai nisab, namun belum memenuhi syarat haul (1 tahun).")
     else:
